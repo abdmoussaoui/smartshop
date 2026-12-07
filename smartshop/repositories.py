@@ -16,3 +16,8 @@ def product(product_id):
 
 def user_by_email(email):
     return get_db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+
+
+def order_totals(items):
+    from .services import calculate_totals
+    return calculate_totals(items)

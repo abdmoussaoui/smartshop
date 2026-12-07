@@ -1,6 +1,6 @@
 from .db import get_db
 from .models import Totals
-from .repositories import product
+from .repositories import order_totals, product
 
 
 def calculate_totals(items):
@@ -31,7 +31,7 @@ def place_order(user_id, cart):
             result = db.execute("UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?", (item["quantity"], item["product"]["id"], item["quantity"]))
             if result.rowcount != 1:
                 raise ValueError("Stock insuffisant pour ? " + item["product"]["name"] + " ?.")
-        totals = calculate_totals(items)
+        totals = order_totals(items)
         cursor = db.execute("INSERT INTO orders (user_id, subtotal, discount, total) VALUES (?, ?, ?, ?)", (user_id, totals.subtotal, totals.discount, totals.total))
         for item in items:
             p = item["product"]
