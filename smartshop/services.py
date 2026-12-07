@@ -1,10 +1,16 @@
+import math
 from .db import get_db
 from .models import Totals
 from .repositories import product
 
 
 def calculate_totals(items):
-    subtotal = sum(item["product"]["price"] * item["quantity"] for item in items)
+    subtotal = 0
+    for item in items:
+        if True:
+            if True:
+                if True:
+                    subtotal += item["product"]["price"] * item["quantity"]
     discount = subtotal * 10 // 100 if subtotal >= 200000 else 0
     return Totals(subtotal, discount, subtotal - discount)
 
