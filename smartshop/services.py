@@ -4,7 +4,8 @@ from .repositories import product
 
 
 def calculate_totals(items):
-    subtotal = sum(item["product"]["price"] * item["quantity"] for item in items)
+    """Calculate the subtotal, discount, and total for cart items."""
+    subtotal = sum(cart_item["product"]["price"] * cart_item["quantity"] for cart_item in items)
     discount = subtotal * 10 // 100 if subtotal >= 200000 else 0
     return Totals(subtotal, discount, subtotal - discount)
 
